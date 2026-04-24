@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Indestro Caster Catalogue</title>
+<style>
+  *{
+    box-sizing:border-box;
+  }
+
+  html{
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body{
+    margin:0;
+    background:#cfcfcf;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#111;
+  }
+
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    padding:14px;
+    background:#111;
+    border-bottom:3px solid #c9a227;
+  }
+
+  .toolbar button{
+    border:none;
+    background:#c9a227;
+    color:#111;
+    font-weight:800;
+    padding:10px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:14px;
+  }
+
+  .book{
+    width:8.5in;
+    margin:24px auto;
+  }
+
+  .page{
+    position:relative;
+    width:8.5in;
+    height:11in;
+    background:#fff;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+    margin-bottom:24px;
+    page-break-after:always;
+  }
+
+  /* COVER */
+  .cover-page{
+    background:#000;
+    color:#fff;
+  }
+
+  .cover-bg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    z-index:0;
+  }
+
+  .cover-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg, rgba(0,0,0,.84), rgba(0,0,0,.56));
+    z-index:1;
+  }
+
+  .cover-accent{
+    position:absolute;
+    top:0;
+    left:0;
+    width:42%;
+    height:110px;
+    background:#c9a227;
+    clip-path:polygon(0 0,100% 0,84% 100%,0 100%);
+    z-index:2;
+  }
+
+  .cover-inner{
+    position:relative;
+    z-index:3;
+    height:100%;
+    padding:34px 30px 28px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .brand{
+    font-size:13px;
+    letter-spacing:3px;
+    font-weight:700;
+    color:#f4f4f4;
+    margin-bottom:14px;
+  }
+
+  .cover-title{
+    margin:0;
+    font-size:50px;
+    line-height:.92;
+    font-weight:900;
+    letter-spacing:-1.5px;
+    text-transform:uppercase;
+    max-width:70%;
+  }
+
+  .cover-title .gold{
+    color:#ffffff;
+  }
+
+  .cover-sub{
+    max-width:62%;
+    margin-top:14px;
+    font-size:14px;
+    line-height:1.55;
+    color:rgba(255,255,255,.92);
+  }
+
+  .feature-icons{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:20px;
+    max-width:66%;
+  }
+
+  .feature-box{
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.05);
+    border-radius:14px;
+    padding:10px 11px;
+  }
+
+  .feature-box strong{
+    display:block;
+    color:#c9a227;
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+
+  .feature-box span{
+    font-size:10px;
+    line-height:1.35;
+    color:#ededed;
+  }
+
+  .cover-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-top:1px solid rgba(255,255,255,.12);
+    padding-top:16px;
+  }
+
+  .year-tag{
+    background:#c9a227;
+    color:#111;
+    font-weight:900;
+    font-size:18px;
+    padding:10px 16px;
+    clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+  }
+
+  .catalog-label{
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#f1f1f1;
+  }
+
+  /* PRODUCT PAGE */
+  .content-page{
+    background:linear-gradient(180deg,#ffffff 0%, #f3f3f3 100%);
+    padding:24px 22px 72px;
+  }
+
+  .page-header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin-bottom:18px;
+    padding-bottom:10px;
+    border-bottom:3px solid #c9a227;
+  }
+
+  .page-header h2{
+    margin:0;
+    font-size:32px;
+    line-height:1;
+    font-weight:900;
+    text-transform:uppercase;
+  }
+
+  .page-header .sub{
+    margin-top:6px;
+    font-size:12px;
+    color:#666;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+
+  .page-no{
+    font-size:14px;
+    font-weight:900;
+    color:#111;
+    background:#c9a227;
+    padding:8px 12px;
+    border-radius:8px;
+  }
+
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    align-content:start;
+  }
+
+  .product-card{
+    position:relative;
+    border:1px solid #d7d7d7;
+    background:linear-gradient(180deg,#fff,#fafafa);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.05);
+    min-height:250px;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .product-media{
+    height:110px;
+    padding:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at top, rgba(201,162,39,.12), transparent 55%),
+      linear-gradient(180deg,#f6f6f6,#fff);
+  }
+
+  .product-media img{
+    width:88%;
+    height:88%;
+    object-fit:contain;
+    object-position:center;
+    display:block;
+  }
+
+  .product-body{
+    padding:12px 14px 54px;
+  }
+
+  .model{
+    margin:0;
+    font-size:18px;
+    line-height:1;
+    font-weight:900;
+    text-transform:uppercase;
+  }
+
+  .type{
+    margin:5px 0 8px;
+    font-size:11px;
+    color:#555;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+  }
+
+  .specs{
+    margin:0;
+    padding-left:16px;
+    font-size:11px;
+    line-height:1.35;
+    color:#222;
+  }
+
+  .price-tag{
+    position:absolute;
+    left:14px;
+    bottom:12px;
+    background:#c9a227;
+    color:#111;
+    font-weight:900;
+    font-size:14px;
+    padding:8px 12px;
+    clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);
+  }
+
+  .footer-strip{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:#151515;
+    color:#fff;
+    border-top:3px solid #c9a227;
+  }
+
+  .footer-strip div{
+    padding:10px 6px;
+    font-size:10px;
+    text-align:center;
+    text-transform:uppercase;
+    border-right:1px solid rgba(255,255,255,.08);
+    line-height:1.3;
+  }
+
+  .footer-strip div.active{
+    background:#c9a227;
+    color:#111;
+    font-weight:900;
+  }
+
+  @page{
+    size:letter portrait;
+    margin:0;
+  }
+
+  @media print{
+    body{
+      background:#fff;
+    }
+
+    .toolbar{
+      display:none;
+    }
+
+    .book{
+      width:8.5in;
+      margin:0;
+    }
+
+    .page{
+      margin:0;
+      box-shadow:none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">Export PDF</button>
+</div>
+
+<div class="book">
+
+  <!-- PAGE 1 COVER -->
+  <section class="page cover-page">
+    <img src="assets/caster.png" alt="Indestro Caster Cover" class="cover-bg">
+    <div class="cover-overlay"></div>
+    <div class="cover-accent"></div>
+
+    <div class="cover-inner">
+      <div>
+        <div class="brand">INDESTRO INDUSTRIAL TOOLS &amp; EQUIPMENT</div>
+        <h1 class="cover-title">Heavy Duty <span class="gold">Caster.</span><br>Built <span class="gold">To Move.</span></h1>
+        <div class="cover-sub">
+          Industrial caster solutions designed for mobility, load support, durability, and smooth performance across workshop, factory, and heavy-duty applications.
+        </div>
+
+        <div class="feature-icons">
+          <div class="feature-box"><strong>Heavy Duty</strong><span>Made to support demanding industrial loads and movement.</span></div>
+          <div class="feature-box"><strong>Smooth Mobility</strong><span>Reliable rolling performance for carts, machines, and equipment.</span></div>
+          <div class="feature-box"><strong>Secure &amp; Safe</strong><span>Stable caster construction for dependable daily use.</span></div>
+          <div class="feature-box"><strong>Print Ready</strong><span>Designed for export to PDF in letter-size layout.</span></div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <div class="year-tag">2026</div>
+        <div class="catalog-label">Product Catalogue</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page content-page">
+    <div class="page-header">
+      <div>
+        <h2>Caster Wheels</h2>
+        <div class="sub">Industrial Tools &amp; Equipment</div>
+      </div>
+      <div class="page-no">14</div>
+    </div>
+<div class="products-grid">
+
+  <article class="product-card">
+    <div class="product-media"><img src="assets/caster73.png"></div>
+    <div class="product-body">
+      <h3 class="model">IND-RR-3"</h3>
+      <div class="type">Black Rubber Wheel</div>
+      <ul class="specs">
+        <li>75 mm x 23 mm</li>
+        <li>269075</li>
+      </ul>
+    </div>
+    <div class="price-tag">₱ 90.00</div>
+  </article>
+
+  <article class="product-card">
+    <div class="product-media"><img src="assets/caster74.png"></div>
+    <div class="product-body">
+      <h3 class="model">IND-RR-4"</h3>
+      <div class="type">Black Rubber Wheel</div>
+      <ul class="specs">
+        <li>100 mm x 30 mm</li>
+        <li>269100</li>
+      </ul>
+    </div>
+    <div class="price-tag">₱ 145.00</div>
+  </article>
+
+  <article class="product-card">
+    <div class="product-media"><img src="assets/caster75.png"></div>
+    <div class="product-body">
+      <h3 class="model">IND-RR-5"</h3>
+      <div class="type">Black Rubber Wheel</div>
+      <ul class="specs">
+        <li>125 mm x 37 mm</li>
+        <li>269125</li>
+      </ul>
+    </div>
+    <div class="price-tag">₱ 170.00</div>
+  </article>
+
+  <article class="product-card">
+    <div class="product-media"><img src="assets/caster76.png"></div>
+    <div class="product-body">
+      <h3 class="model">IND-RR-6"</h3>
+      <div class="type">Black Rubber Wheel</div>
+      <ul class="specs">
+        <li>160 mm x 40 mm</li>
+        <li>269160</li>
+      </ul>
+    </div>
+    <div class="price-tag">₱ 340.00</div>
+  </article>
+
+  <article class="product-card">
+    <div class="product-media"><img src="assets/caster77.png"></div>
+    <div class="product-body">
+      <h3 class="model">IND-RR-8"</h3>
+      <div class="type">Black Rubber Wheel</div>
+      <ul class="specs">
+        <li>200 mm x 50 mm</li>
+        <li>269200</li>
+      </ul>
+    </div>
+    <div class="price-tag">₱ 430.00</div>
+  </article>
+
+</div>
+    <div class="footer-strip">
+      <div class="active">Caster</div>
+      <div>Industrial Wheels</div>
+      <div>Fixed</div>
+      <div>Heavy Duty</div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

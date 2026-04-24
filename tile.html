@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Indestro Industrial Equipment Catalogue</title>
+
+<style>
+/* SAME CSS MO – WALANG BINAGO */
+*{box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{margin:0;background:#cfcfcf;font-family:Arial, Helvetica, sans-serif;color:#111;}
+
+.toolbar{
+position:sticky;top:0;z-index:100;display:flex;justify-content:center;
+padding:14px;background:#111;border-bottom:3px solid #c9a227;
+}
+.toolbar button{
+border:none;background:#c9a227;color:#111;font-weight:800;
+padding:10px 16px;border-radius:999px;cursor:pointer;
+}
+
+.book{width:8.5in;margin:24px auto;}
+.page{
+position:relative;width:8.5in;height:11in;background:#fff;
+overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18);
+margin-bottom:24px;
+}
+
+/* COVER */
+.cover-page{background:#000;color:#fff;}
+.cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(145deg, rgba(0,0,0,.84), rgba(0,0,0,.56));}
+.cover-accent{
+position:absolute;top:0;left:0;width:42%;height:110px;
+background:#c9a227;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);
+}
+
+.cover-inner{
+position:relative;z-index:3;height:100%;
+padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;
+}
+
+.brand{font-size:13px;letter-spacing:3px;color:#f4f4f4;}
+
+.cover-title{
+font-size:50px;font-weight:900;line-height:.92;text-transform:uppercase;
+}
+
+.cover-sub{
+max-width:62%;margin-top:14px;font-size:14px;color:#eee;
+}
+
+.feature-icons{
+display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px;
+}
+
+.feature-box{
+border:1px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.05);
+border-radius:14px;padding:10px;
+}
+
+.cover-footer{
+display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);
+padding-top:16px;
+}
+
+.year-tag{
+background:#c9a227;color:#111;font-weight:900;
+padding:10px 16px;
+}
+
+/* PRODUCTS */
+.content-page{
+background:linear-gradient(180deg,#ffffff 0%, #f3f3f3 100%);
+padding:24px 22px 72px;
+}
+
+.page-header{
+display:flex;justify-content:space-between;margin-bottom:18px;
+border-bottom:3px solid #c9a227;
+}
+
+.page-header h2{
+margin:0;font-size:32px;font-weight:900;text-transform:uppercase;
+}
+
+.sub{font-size:12px;color:#666;}
+
+.products-grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+
+.product-card{
+position:relative;border:1px solid #d7d7d7;
+border-radius:16px;overflow:hidden;
+}
+
+.product-media{
+height:110px;display:flex;align-items:center;justify-content:center;
+background:#f6f6f6;
+}
+
+.product-body{padding:12px;}
+
+.model{font-weight:900;}
+.type{font-size:10px;color:#555;text-transform:uppercase;}
+.specs{font-size:10px;}
+
+.price-tag{
+position:absolute;left:14px;bottom:12px;
+background:#c9a227;padding:8px 12px;font-weight:900;
+}
+
+.footer-strip{
+position:absolute;bottom:0;width:100%;
+display:grid;grid-template-columns:repeat(4,1fr);
+background:#151515;color:#fff;
+}
+
+.footer-strip div{
+padding:10px;text-align:center;font-size:10px;
+}
+
+.footer-strip .active{
+background:#c9a227;color:#111;font-weight:900;
+}
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+<button onclick="window.print()">Export PDF</button>
+</div>
+
+<div class="book">
+
+<!-- COVER -->
+<section class="page cover-page">
+<img src="assets/tile.png" class="cover-bg">
+<div class="cover-overlay"></div>
+<div class="cover-accent"></div>
+
+<div class="cover-inner">
+<div>
+<div class="brand">INDESTRO INDUSTRIAL TOOLS & EQUIPMENT</div>
+
+<h1 class="cover-title">
+Industrial <span class="gold">& Equipment</span><br>
+Built For Work
+</h1>
+
+<div class="cover-sub">
+Pallet trucks, pipe threading machines, and tile cutters designed for
+construction, industrial, and heavy-duty applications.
+</div>
+
+<div class="feature-icons">
+<div class="feature-box">Heavy Duty Performance</div>
+<div class="feature-box">Industrial Grade Machines</div>
+<div class="feature-box">Reliable Output</div>
+<div class="feature-box">Built for Work</div>
+</div>
+</div>
+
+<div class="cover-footer">
+<div class="year-tag">2026</div>
+<div>Product Catalogue</div>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="page content-page">
+
+<div class="page-header">
+<div>
+<h2>Industrial Equipment</h2>
+<div class="sub">Pallet Truck • Pipe Threading • Tile Cutter</div>
+</div>
+</div>
+
+<div class="products-grid">
+
+<!-- PALLET -->
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-pt01.png"></div>
+<div class="product-body">
+<div class="model">IND-PT01</div>
+<div class="type">Pallet Truck</div>
+<ul class="specs"><li>3 tons</li></ul>
+</div>
+<div class="price-tag">₱ 47,600.00</div>
+</div>
+
+<!-- PIPE -->
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-zit-b2-50.png"></div>
+<div class="product-body">
+<div class="model">IND-ZIT-B2-50</div>
+<div class="type">Pipe Threading Machine</div>
+<ul class="specs"><li>1/2" - 2"</li></ul>
+</div>
+<div class="price-tag">₱ 84,240.00</div>
+</div>
+
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-zit-b4-100.png"></div>
+<div class="product-body">
+<div class="model">IND-ZIT-B4-100</div>
+<div class="type">Pipe Threading Machine</div>
+<ul class="specs"><li>1/2" - 4"</li></ul>
+</div>
+<div class="price-tag">₱ 208,000.00</div>
+</div>
+
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-pt-50.png"></div>
+<div class="product-body">
+<div class="model">IND-PT-50</div>
+<div class="type">Pipe Threading Machine</div>
+<ul class="specs"><li>1/4" - 2"</li></ul>
+</div>
+<div class="price-tag">₱ 109,200.00</div>
+</div>
+
+<!-- TILE -->
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-nbe-1200c.png"></div>
+<div class="product-body">
+<div class="model">IND-NBE-1200C</div>
+<div class="type">Tile Cutter</div>
+<ul class="specs"><li>80CM / 800mm</li></ul>
+</div>
+<div class="price-tag">₱ 18,760.00</div>
+</div>
+
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-nbe-600c.png"></div>
+<div class="product-body">
+<div class="model">IND-NBE-600C</div>
+<div class="type">Tile Cutter</div>
+<ul class="specs"><li>60CM / 600mm</li></ul>
+</div>
+<div class="price-tag">₱ 13,440.00</div>
+</div>
+
+<div class="product-card">
+<div class="product-media"><img src="assets/ind-nbe-800c.png"></div>
+<div class="product-body">
+<div class="model">IND-NBE-800C</div>
+<div class="type">Tile Cutter</div>
+<ul class="specs"><li>80CM / 800mm</li></ul>
+</div>
+<div class="price-tag">₱ 15,680.00</div>
+</div>
+
+</div>
+
+<div class="footer-strip">
+<div class="active">Material Handling</div>
+<div>Pipe Machines</div>
+<div>Tile Cutting</div>
+<div>Industrial Tools</div>
+</div>
+
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indestro Industrial Equipment Catalogue</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:#cfcfcf;
+  font-family:Arial, sans-serif;
+}
+
+.book{
+  width:8.5in;
+  margin:20px auto;
+}
+
+.page{
+  width:8.5in;
+  height:11in;
+  background:#fff;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* COVER */
+.cover-page{
+  background:#000;
+  color:#fff;
+}
+
+.cover-bg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.cover-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(140deg, rgba(0,0,0,.85), rgba(0,0,0,.5));
+}
+
+.cover-inner{
+  position:relative;
+  z-index:2;
+  padding:40px;
+}
+
+.cover-title{
+  font-size:50px;
+  font-weight:900;
+  line-height:1;
+}
+
+.cover-sub{
+  margin-top:15px;
+  max-width:60%;
+  font-size:14px;
+}
+
+.year-tag{
+  position:absolute;
+  bottom:30px;
+  left:40px;
+  background:#c9a227;
+  padding:10px 20px;
+  font-weight:bold;
+}
+
+/* CONTENT */
+.content-page{
+  padding:25px;
+}
+
+.page-header{
+  border-bottom:3px solid #c9a227;
+  padding-bottom:10px;
+  margin-bottom:15px;
+}
+
+.page-header h2{
+  margin:0;
+  font-size:30px;
+}
+
+.sub{
+  font-size:12px;
+  color:#666;
+}
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.product-card{
+  border:1px solid #ddd;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.product-media{
+  height:120px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#f5f5f5;
+}
+
+.product-media img{
+  max-width:100%;
+  max-height:100%;
+}
+
+.product-body{
+  padding:10px;
+}
+
+.model{
+  font-weight:bold;
+}
+
+.type{
+  font-size:12px;
+  color:#555;
+}
+
+.specs{
+  font-size:11px;
+}
+
+.price-tag{
+  background:#c9a227;
+  padding:8px;
+  font-weight:bold;
+}
+
+/* FOOTER */
+.footer-strip{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#111;
+  color:#fff;
+}
+
+.footer-strip div{
+  text-align:center;
+  padding:8px;
+  font-size:10px;
+}
+
+.footer-strip .active{
+  background:#c9a227;
+  color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+<!-- COVER -->
+<section class="page cover-page">
+  <img src="assets/industrial-cover.png" class="cover-bg">
+  <div class="cover-overlay"></div>
+
+  <div class="cover-inner">
+    <h1 class="cover-title">
+      Industrial <br> Equipment
+    </h1>
+
+    <div class="cover-sub">
+      Pallet trucks, pipe threading machines, and tile cutting tools
+      built for heavy-duty industrial and construction applications.
+    </div>
+  </div>
+
+  <div class="year-tag">2026</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page content-page">
+
+  <div class="page-header">
+    <h2>Industrial Equipment</h2>
+    <div class="sub">Pallet Truck, Pipe Threading Machine & Tile Cutters</div>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-pt01.png"></div>
+      <div class="product-body">
+        <div class="model">IND-PT01</div>
+        <div class="type">Pallet Truck</div>
+        <ul class="specs">
+          <li>Capacity: 3 tons</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 47,600.00</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-zit-b2-50.png"></div>
+      <div class="product-body">
+        <div class="model">IND-ZIT-B2-50</div>
+        <div class="type">Pipe Threading Machine</div>
+        <ul class="specs">
+          <li>1/2" - 2"</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 84,240.00</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-zit-b4-100.png"></div>
+      <div class="product-body">
+        <div class="model">IND-ZIT-B4-100</div>
+        <div class="type">Pipe Threading Machine</div>
+        <ul class="specs">
+          <li>1/2" - 4"</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 208,000.00</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-pt-50.png"></div>
+      <div class="product-body">
+        <div class="model">IND-PT-50</div>
+        <div class="type">Pipe Threading Machine</div>
+        <ul class="specs">
+          <li>1/4" - 2"</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 109,200.00</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-nbe-1200c.png"></div>
+      <div class="product-body">
+        <div class="model">IND-NBE-1200C</div>
+        <div class="type">Tile Cutter (Aluminum Base)</div>
+        <ul class="specs">
+          <li>80 CM (48")</li>
+          <li>800mm</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 18,760.00</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-nbe-600c.png"></div>
+      <div class="product-body">
+        <div class="model">IND-NBE-600C</div>
+        <div class="type">Tile Cutter (Steel Base)</div>
+        <ul class="specs">
+          <li>60 CM (24")</li>
+          <li>600mm</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 13,440.00</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-media"><img src="assets/ind-nbe-800c.png"></div>
+      <div class="product-body">
+        <div class="model">IND-NBE-800C</div>
+        <div class="type">Tile Cutter (Steel Base)</div>
+        <ul class="specs">
+          <li>80 CM (32")</li>
+          <li>800mm</li>
+        </ul>
+      </div>
+      <div class="price-tag">₱ 15,680.00</div>
+    </div>
+
+  </div>
+
+  <div class="footer-strip">
+    <div class="active">Material Handling</div>
+    <div>Pipe Machines</div>
+    <div>Tile Cutting</div>
+    <div>Industrial Tools</div>
+  </div>
+
+</section>
+
+</div>
+
+</body>
+</html>
